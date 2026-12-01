@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - develop
+      - feature/entrega-final
       - ci/integracion-continua
       - cd/paquete-publicacion
   pull_request:
