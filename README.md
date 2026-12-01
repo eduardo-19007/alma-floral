@@ -59,9 +59,8 @@ hasta el 17 de diciembre de 2026.
 
 ## Estado del proyecto
 
-La versión anterior está publicada en MonsterASP.NET. La actualización de
-entrega final se prepara localmente con su migración incremental y requiere
-publicación manual. No se ejecutan migraciones automáticamente al iniciar.
+La entrega final está publicada en MonsterASP.NET. El responsable confirmó la
+actualización manual y el funcionamiento del sitio; el ZIP público fue retirado. No se ejecutan migraciones automáticamente al iniciar.
 
 Consultar [la guía de entrega final](documentacion/entrega-final/GUIA.md)
 para ejecutar las pruebas, las simulaciones con SQL Server y preparar el ZIP.
@@ -72,4 +71,5 @@ Validación local de la entrega final: 61 pruebas automatizadas y seis simulacio
 con SQL Server aprobadas, incluida recuperación de respaldo. El resultado y su
 alcance se detallan en [VALIDACION.md](documentacion/entrega-final/VALIDACION.md).
 
-La [ejecución #20 de GitHub Actions](https://github.com/eduardo-19007/alma-floral/actions/runs/46556594417) aprobó la validación y generó los paquetes de esta entrega.
+La [ejecución #21 de GitHub Actions](https://github.com/eduardo-19007/alma-floral/actions/runs/46557328207) aprobó la validación y generó los paquetes de esta entrega.
+

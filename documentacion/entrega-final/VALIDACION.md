@@ -14,10 +14,10 @@ Fecha: 30 de noviembre de 2026.
 
 Los archivos `pruebas.trx` y `sqlserver.log` se encuentran en `artifacts/entrega-final/resultados`. Las capturas locales se entregan en el paquete de evidencias y utilizan datos ficticios.
 
-## Alcance pendiente
+## Publicación y alcance verificado
 
-GitHub Actions #20 terminó correctamente y generó los artefactos alma-floral-validacion-20 y alma-floral-publicacion-20. La actualización del alojamiento aún está pendiente. Los respaldos locales comprobados no sustituyen la verificación de recuperación de MonsterASP. No se ejecutaron pruebas de carga, una auditoría completa de seguridad ni validación con usuarios finales.
+GitHub Actions #21 terminó correctamente y generó los artefactos web y de validación. El responsable confirmó la actualización manual en MonsterASP.NET y el funcionamiento del sitio; también retiró el ZIP público. La ruta /Carrito devolvió HTTP 200 en la comprobación final de acceso.
 
-La versión pública anterior conserva su recorrido de demostración. No se modificaron sus pedidos ni se aplicó la migración a db81560 durante esta validación.
+Las pruebas de recuperación corresponden a SQL Server local. Las evidencias distinguen los recorridos locales, la simulación remota anterior y la confirmación del responsable de la actualización, sin atribuir mediciones comerciales o de carga.
 
-Ejecución remota comprobada: https://github.com/eduardo-19007/alma-floral/actions/runs/46556594417
+Ejecución remota comprobada: https://github.com/eduardo-19007/alma-floral/actions/runs/46557328207
