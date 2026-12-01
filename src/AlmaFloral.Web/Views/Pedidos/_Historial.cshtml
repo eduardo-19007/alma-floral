@@ -1,0 +1,12 @@
+@model AlmaFloral.Web.Models.Pedido
+@using AlmaFloral.Web.Services
+<section class="order-panel history-panel" aria-labelledby="historial-titulo">
+<h2 id="historial-titulo">Seguimiento del pedido</h2>
+@if(Model.Historial.Count==0){<p>Este pedido es anterior al registro del historial. Su estado actual es @Model.Estado.</p>}
+else{
+ if(Model.Historial.All(h=>h.EstadoAnterior is not null)){<p>Se muestran los cambios registrados desde la incorporación del historial.</p>}
+ <ol class="order-history">@foreach(var h in Model.Historial.OrderBy(h=>h.EventoPedidoId)){
+ <li><strong>@h.Estado</strong><time datetime="@h.Fecha.ToString("yyyy-MM-ddTHH:mm:ssZ")">@HoraLima.Local(h.Fecha).ToString("dd/MM/yyyy HH:mm") — Lima</time>
+ @if(User.IsInRole("Administrador")){<span>@(h.UsuarioId.HasValue?(h.Usuario?.Nombre??"Personal autorizado"):"Registro del cliente")</span>@if(!string.IsNullOrWhiteSpace(h.Observacion)){<p>@h.Observacion</p>}}
+ </li>}</ol>
+}</section>

@@ -35,7 +35,7 @@ body {
   text-align: start;
 }
 
-/* Página de inicio de Alma Floral */
+/* PÃ¡gina de inicio de Alma Floral */
 
 :root {
   --floral-green: #244638;
@@ -292,7 +292,7 @@ button:focus-visible {
   }
 }
 
-/* Catálogo */
+/* CatÃ¡logo */
 
 .catalog-heading {
   max-width: 720px;
@@ -501,7 +501,7 @@ button:focus-visible {
 .privacy-copy h2:not(:first-child) { margin-top: 32px; }
 .validation-summary-valid { display: none; }
 @media (max-width: 767px) { .order-grid { grid-template-columns: 1fr; } .order-panel { padding: 22px; } .order-fields { grid-template-columns: 1fr; } .order-heading { padding-top: 32px; } }
-/* Gestión administrativa y postventa */
+/* GestiÃ³n administrativa y postventa */
 .admin-nav{display:flex;flex-wrap:wrap;gap:12px 28px;padding:16px 0;margin-bottom:28px;border-bottom:1px solid #dfe3d8;}
 .admin-nav a{color:#244638;font-weight:600;}
 .admin-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px;}
@@ -515,3 +515,16 @@ button:focus-visible {
 .case-item h3{font:1.3rem Georgia,serif;}
 .footer-signout{background:none;border:0;color:inherit;text-decoration:underline;padding:0;}
 @media(max-width:767px){.admin-metrics{grid-template-columns:1fr;}.admin-nav{gap:16px;}}
+
+
+/* Compra y seguimiento */
+.admin-metrics>.order-panel{display:flex;flex-direction:column;gap:12px;background:#edf0e6}
+.order-panel+.order-panel{margin-top:24px}
+.product-photo{display:block;width:100%;height:260px;object-fit:cover;background:#e9ede2}
+.product-cart-form{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:center;margin-top:20px}
+.product-cart-form button{grid-column:1/-1;width:100%}.direct-order{display:block;margin-top:12px}
+.cart-edit{display:grid;gap:16px;margin:24px 0}.cart-edit form{display:grid;grid-template-columns:minmax(160px,1fr) 100px auto;gap:12px;align-items:center}.cart-edit small{grid-column:1/-1}
+.floral-button-secondary{background:#e9ede2;color:#24483d}.list-filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:28px}.list-filters>div{flex:1 1 150px}.list-filters label{display:block;margin-bottom:6px}
+.pagination-floral{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:22px 0 50px}.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.status-counts{list-style:none;padding:0}.status-counts li{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #d7ded3;padding:14px 0}
+.order-history{list-style:none;padding:0 0 0 20px;border-left:2px solid #d7ded3}.order-history li{padding:0 0 24px 14px;position:relative}.order-history li:before{content:"";width:12px;height:12px;position:absolute;background:#24483d;border-radius:50%;left:-27px;top:6px}.order-history time,.order-history span{display:block;color:#61756e;margin-top:5px}.history-panel{margin:24px 0}.photo-preview{display:block;max-width:260px;max-height:220px;object-fit:contain;margin:16px 0}.photo-editor{margin:24px 0}.admin-metrics .order-panel strong{font-size:clamp(1.5rem,3vw,2.6rem);overflow-wrap:anywhere}
+@media(max-width:767px){.dashboard-grid{grid-template-columns:1fr}.cart-edit form{grid-template-columns:1fr 90px}.cart-edit button{grid-column:1/-1}.order-actions form{width:100%}.list-filters>div{flex-basis:100%}.product-photo{height:230px}}

@@ -29,5 +29,9 @@ public class Pedido
 
     public DateTime FechaEntregaProgramada { get; set; }
 
+    public Guid? ClaveRegistro { get; set; }
+
+    public List<EventoPedido> Historial { get; set; } = new();
+
     public List<DetallePedido> Detalles { get; set; } = new();
 }

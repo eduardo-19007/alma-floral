@@ -16,6 +16,9 @@ public class ProductoEditarViewModel
  [Range(0,int.MaxValue), Display(Name="Stock físico")] public int StockFisico { get; set; }
  public bool Activo { get; set; } = true;
  public int StockReservado { get; set; }
+ [Display(Name="Fotografía PNG o JPEG")] public IFormFile? FotoNueva { get; set; }
+ public bool QuitarFoto { get; set; }
+ public Guid? FotoVersion { get; set; }
 }
 public class PostventaViewModel : ConsultarPedidoViewModel
 {

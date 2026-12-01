@@ -1,0 +1,13 @@
+@model AlmaFloral.Web.ViewModels.CarritoViewModel
+@{ViewData["Title"]="Tu carrito";}
+<section class="order-heading"><p class="eyebrow">DETALLES QUE SE COMPLEMENTAN</p><h1>Tu selección, en un solo pedido.</h1><p>Las existencias se reservan al confirmar. Puedes añadir hasta 20 productos distintos.</p></section>
+<partial name="~/Views/Administracion/_Mensajes.cshtml" />
+<section class="order-panel">
+@if(Model.Articulos.Count==0){<h2>Tu carrito está vacío.</h2><p>Explora el catálogo y elige los detalles que quieres regalar.</p>}
+else{
+ <partial name="_Articulos" model="Model" />
+ <div class="cart-edit">@foreach(var a in Model.Articulos){<form asp-action="Actualizar" method="post"><input name="productoId" value="@a.ProductoId" type="hidden" /><label for="editar-@a.ProductoId">@a.Nombre</label><input id="editar-@a.ProductoId" name="cantidad" value="@a.Cantidad" type="number" min="0" max="999" class="form-control" /><button class="floral-button" type="submit">Actualizar</button><small>Usa 0 para quitar el producto.</small></form>}</div>
+ <div class="order-actions">@if(Model.Articulos.All(a=>a.SePuedeReservar)){<a asp-action="Finalizar" class="floral-button">Continuar con el pedido ↗</a>}
+ <form asp-action="Vaciar" method="post"><button type="submit" class="floral-button floral-button-secondary">Vaciar carrito</button></form></div>
+}
+<a asp-controller="Catalogo" asp-action="Index">Seguir eligiendo</a></section>

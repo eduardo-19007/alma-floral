@@ -19,10 +19,28 @@ public class AlmaFloralDbContext : DbContext
     public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<CasoPostventa> CasosPostventa => Set<CasoPostventa>();
 
+    public DbSet<EventoPedido> EventosPedido => Set<EventoPedido>();
+    public DbSet<FotoProducto> FotosProducto => Set<FotoProducto>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
 
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<FotoProducto>(e => {
+            e.ToTable("FotoProducto"); e.HasKey(f => f.ProductoId);
+            e.HasOne(f => f.Producto).WithOne().HasForeignKey<FotoProducto>(f => f.ProductoId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<EventoPedido>(e => {
+            e.ToTable("EventoPedido", t => t.HasCheckConstraint("CK_EventoPedido_Estado", "[Estado] IN ('Pendiente', 'En preparación', 'Listo', 'Entregado', 'Cancelado')"));
+            e.HasKey(h => h.EventoPedidoId);
+            e.Property(h => h.Fecha).HasColumnType("datetime2(0)");
+            e.HasIndex(h => new { h.PedidoId, h.Fecha });
+            e.HasOne(h => h.Pedido).WithMany(p => p.Historial).HasForeignKey(h => h.PedidoId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(h => h.Usuario).WithMany().HasForeignKey(h => h.UsuarioId).OnDelete(DeleteBehavior.Restrict);
+        });
+        modelBuilder.Entity<Pedido>().HasIndex(p => p.ClaveRegistro).IsUnique().HasFilter("[ClaveRegistro] IS NOT NULL");
+        modelBuilder.Entity<Pedido>().HasIndex(p => new { p.Estado, p.FechaRegistro });
+        modelBuilder.Entity<CasoPostventa>().HasIndex(c => new { c.Estado, c.FechaApertura });
         modelBuilder.Entity<Usuario>(e => {
             e.ToTable("Usuario"); e.HasKey(u => u.UsuarioId);
             e.HasIndex(u => u.Correo).IsUnique();

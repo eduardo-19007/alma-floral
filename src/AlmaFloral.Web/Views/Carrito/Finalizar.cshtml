@@ -1,0 +1,14 @@
+@model AlmaFloral.Web.ViewModels.FinalizarPedidoViewModel
+@{ViewData["Title"]="Confirmar tu pedido";var carrito=(AlmaFloral.Web.ViewModels.CarritoViewModel)ViewData["Carrito"]!;}
+<section class="order-heading"><p class="eyebrow">UN DETALLE QUE ILUSIONA</p><h1>Todo listo para tu solicitud.</h1><p>Revisa los productos y completa tus datos. No se realiza ningún cobro en esta página.</p></section>
+<section class="order-panel"><h2>Tu selección</h2><partial name="_Articulos" model="carrito" /><a asp-action="Index">Modificar carrito</a></section>
+<form asp-action="Finalizar" method="post" class="order-panel order-form"><h2>Contacto y entrega</h2><div asp-validation-summary="All" class="text-danger" role="alert"></div><input asp-for="Solicitud" type="hidden" />
+<div class="order-fields">
+<div class="field-wide"><label asp-for="Nombre"></label><input asp-for="Nombre" class="form-control" autocomplete="name" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+<div><label asp-for="Telefono"></label><input asp-for="Telefono" class="form-control" type="tel" autocomplete="tel" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
+<div><label asp-for="Correo"></label><input asp-for="Correo" class="form-control" autocomplete="email" /><span asp-validation-for="Correo" class="text-danger"></span></div>
+<div><label asp-for="ModalidadEntrega"></label><select asp-for="ModalidadEntrega" class="form-select"><option value="Recojo">Recojo</option><option value="Delivery">Delivery</option></select></div>
+<div><label asp-for="FechaEntregaProgramada"></label><input asp-for="FechaEntregaProgramada" type="datetime-local" class="form-control" /><small>Fecha y hora de Lima, posteriores al momento actual.</small><span asp-validation-for="FechaEntregaProgramada" class="text-danger"></span></div>
+<div class="field-wide"><label asp-for="DireccionEntrega"></label><textarea asp-for="DireccionEntrega" class="form-control" rows="2"></textarea><small>Obligatoria para delivery. El costo y la entrega se coordinan con el personal.</small><span asp-validation-for="DireccionEntrega" class="text-danger"></span></div>
+</div><button class="floral-button" type="submit">Confirmar solicitud y reservar productos</button></form>
+@section Scripts{<partial name="_ValidationScriptsPartial" />}

@@ -26,7 +26,7 @@ los pedidos y el seguimiento de la atención al cliente.
 
 La revisión de cambios y la integración del trabajo serán compartidas.
 
-## Funcionalidades previstas
+## Funcionalidades implementadas
 
 - Consulta del catálogo digital.
 - Registro y consulta de pedidos.
@@ -34,10 +34,13 @@ La revisión de cambios y la integración del trabajo serán compartidas.
 - Actualización de estados de pedidos.
 - Registro y seguimiento de solicitudes postventa.
 - Acceso autenticado al panel administrativo.
+- Carrito con varios productos, precios verificados y reserva transaccional.
+- Historial de estados con observaciones internas protegidas.
+- Fotografías de productos, búsqueda, filtros e indicadores.
 
-## Tecnologías previstas
+## Tecnologías
 
-- C# y ASP.NET Core MVC.
+- C# y ASP.NET Core MVC (.NET 10), Entity Framework Core.
 - SQL Server Express.
 - Visual Studio Code como editor de desarrollo.
 - Git y GitHub para el control de versiones.
@@ -56,6 +59,15 @@ hasta el 17 de diciembre de 2026.
 
 ## Estado del proyecto
 
-Avance documental y diseño hasta la segunda entrega.
-El desarrollo del código y las pruebas de implementación
-se realizarán en las siguientes etapas.
+La versión anterior está publicada en MonsterASP.NET. La actualización de
+entrega final se prepara localmente con su migración incremental y requiere
+publicación manual. No se ejecutan migraciones automáticamente al iniciar.
+
+Consultar [la guía de entrega final](documentacion/entrega-final/GUIA.md)
+para ejecutar las pruebas, las simulaciones con SQL Server y preparar el ZIP.
+La integración continua valida el código y prepara artefactos; no actualiza
+automáticamente el sitio de producción.
+
+Validación local de la entrega final: 61 pruebas automatizadas y seis simulaciones
+con SQL Server aprobadas, incluida recuperación de respaldo. El resultado y su
+alcance se detallan en [VALIDACION.md](documentacion/entrega-final/VALIDACION.md).

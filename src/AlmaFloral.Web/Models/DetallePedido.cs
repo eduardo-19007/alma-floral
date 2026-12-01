@@ -5,6 +5,9 @@ namespace AlmaFloral.Web.Models;
 
 public class DetallePedido
 {
+    [StringLength(120)]
+    public string NombreProducto { get; set; } = string.Empty;
+
     public int DetallePedidoId { get; set; }
 
     public int PedidoId { get; set; }

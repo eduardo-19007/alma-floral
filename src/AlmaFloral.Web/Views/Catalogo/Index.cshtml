@@ -39,11 +39,13 @@ else
             };
 
             <article class="product-card">
+                @if(producto.FotoVersion.HasValue){<img class="product-photo" src="@Url.Action("Foto","Catalogo",new{id=producto.Id,v=producto.FotoVersion})" alt="@producto.Nombre" loading="lazy" width="600" height="450" />}else{
                 <div class="product-visual @tono" aria-hidden="true">
                     <span class="product-flower">✿</span>
                     <span class="product-visual-caption">ALMA FLORAL</span>
                 </div>
 
+                }
                 <div class="product-content">
                     <div class="product-status">
                         @if (producto.Stock > 0)
@@ -83,7 +85,11 @@ else
                     </div>
                     @if (producto.Stock > 0)
                     {
-                        <a class="floral-button product-order" asp-controller="Pedidos" asp-action="Nuevo" asp-route-productoId="@producto.Id">Solicitar pedido ↗</a>
+                        <form asp-controller="Carrito" asp-action="Agregar" method="post" class="product-cart-form">
+ <input name="productoId" value="@producto.Id" type="hidden" /><label for="cantidad-@producto.Id">Cantidad</label>
+ <input id="cantidad-@producto.Id" name="cantidad" value="1" type="number" min="1" max="@(Math.Min(999,producto.Stock))" class="form-control" />
+ <button class="floral-button product-order" type="submit">Añadir al carrito</button></form>
+ <a class="direct-order" asp-controller="Pedidos" asp-action="Nuevo" asp-route-productoId="@producto.Id">Solicitar sólo este producto</a>
                     }
                 </div>
             </article>

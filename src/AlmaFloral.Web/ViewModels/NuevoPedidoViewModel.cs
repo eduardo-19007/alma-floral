@@ -2,12 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AlmaFloral.Web.ViewModels;
 
-public class NuevoPedidoViewModel : IValidatableObject
+public class DatosEntregaViewModel : IValidatableObject
 {
-    [Range(1, int.MaxValue,
-        ErrorMessage = "Selecciona un producto válido.")]
-    public int ProductoId { get; set; }
-
     [Required(ErrorMessage = "Ingresa tu nombre.")]
     [StringLength(150)]
     [Display(Name = "Nombre completo")]
@@ -24,10 +20,6 @@ public class NuevoPedidoViewModel : IValidatableObject
     [StringLength(254)]
     [Display(Name = "Correo electrónico opcional")]
     public string? Correo { get; set; }
-
-    [Range(1, int.MaxValue,
-        ErrorMessage = "La cantidad debe ser mayor que cero.")]
-    public int Cantidad { get; set; } = 1;
 
     [Required(ErrorMessage = "Selecciona la modalidad de entrega.")]
     [RegularExpression(@"^(Delivery|Recojo)$",
@@ -55,4 +47,15 @@ public class NuevoPedidoViewModel : IValidatableObject
                 new[] { nameof(DireccionEntrega) });
         }
     }
+}
+public class NuevoPedidoViewModel : DatosEntregaViewModel
+{
+    [Range(1, int.MaxValue,
+        ErrorMessage = "Selecciona un producto válido.")]
+    public int ProductoId { get; set; }
+
+    [Range(1, int.MaxValue,
+        ErrorMessage = "La cantidad debe ser mayor que cero.")]
+    public int Cantidad { get; set; } = 1;
+
 }

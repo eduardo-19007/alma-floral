@@ -71,6 +71,8 @@ namespace AlmaFloral.Web.Data.Migrations
 
                     b.HasIndex("UsuarioId");
 
+                    b.HasIndex("Estado", "FechaApertura");
+
                     b.ToTable("CasoPostventa", null, t =>
                         {
                             t.HasCheckConstraint("CK_Caso_Cierre", "[Estado] <> 'Cerrado' OR ([FechaCierre] IS NOT NULL AND [UsuarioId] IS NOT NULL AND [Respuesta] IS NOT NULL AND LEN(LTRIM(RTRIM([Respuesta]))) > 0 AND [Acuerdo] IS NOT NULL AND LEN(LTRIM(RTRIM([Acuerdo]))) > 0)");
@@ -119,6 +121,11 @@ namespace AlmaFloral.Web.Data.Migrations
                     b.Property<int>("Cantidad")
                         .HasColumnType("int");
 
+                    b.Property<string>("NombreProducto")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
                     b.Property<int>("PedidoId")
                         .HasColumnType("int");
 
@@ -143,6 +150,68 @@ namespace AlmaFloral.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AlmaFloral.Web.Models.EventoPedido", b =>
+                {
+                    b.Property<int>("EventoPedidoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventoPedidoId"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("EstadoAnterior")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2(0)");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("PedidoId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EventoPedidoId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("PedidoId", "Fecha");
+
+                    b.ToTable("EventoPedido", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_EventoPedido_Estado", "[Estado] IN ('Pendiente', 'En preparación', 'Listo', 'Entregado', 'Cancelado')");
+                        });
+                });
+
+            modelBuilder.Entity("AlmaFloral.Web.Models.FotoProducto", b =>
+                {
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("Datos")
+                        .IsRequired()
+                        .HasMaxLength(2097152)
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("ProductoId");
+
+                    b.ToTable("FotoProducto", (string)null);
+                });
+
             modelBuilder.Entity("AlmaFloral.Web.Models.Pedido", b =>
                 {
                     b.Property<int>("PedidoId")
@@ -150,6 +219,9 @@ namespace AlmaFloral.Web.Data.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PedidoId"));
+
+                    b.Property<Guid?>("ClaveRegistro")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
@@ -181,10 +253,16 @@ namespace AlmaFloral.Web.Data.Migrations
 
                     b.HasKey("PedidoId");
 
+                    b.HasIndex("ClaveRegistro")
+                        .IsUnique()
+                        .HasFilter("[ClaveRegistro] IS NOT NULL");
+
                     b.HasIndex("ClienteId");
 
                     b.HasIndex("Codigo")
                         .IsUnique();
+
+                    b.HasIndex("Estado", "FechaRegistro");
 
                     b.ToTable("Pedido", null, t =>
                         {
@@ -212,6 +290,9 @@ namespace AlmaFloral.Web.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("FotoVersion")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Nombre")
                         .IsRequired()
@@ -345,6 +426,35 @@ namespace AlmaFloral.Web.Data.Migrations
                     b.Navigation("Producto");
                 });
 
+            modelBuilder.Entity("AlmaFloral.Web.Models.EventoPedido", b =>
+                {
+                    b.HasOne("AlmaFloral.Web.Models.Pedido", "Pedido")
+                        .WithMany("Historial")
+                        .HasForeignKey("PedidoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AlmaFloral.Web.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Pedido");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("AlmaFloral.Web.Models.FotoProducto", b =>
+                {
+                    b.HasOne("AlmaFloral.Web.Models.Producto", "Producto")
+                        .WithOne()
+                        .HasForeignKey("AlmaFloral.Web.Models.FotoProducto", "ProductoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+                });
+
             modelBuilder.Entity("AlmaFloral.Web.Models.Pedido", b =>
                 {
                     b.HasOne("AlmaFloral.Web.Models.Cliente", "Cliente")
@@ -359,6 +469,8 @@ namespace AlmaFloral.Web.Data.Migrations
             modelBuilder.Entity("AlmaFloral.Web.Models.Pedido", b =>
                 {
                     b.Navigation("Detalles");
+
+                    b.Navigation("Historial");
                 });
 #pragma warning restore 612, 618
         }

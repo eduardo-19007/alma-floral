@@ -18,7 +18,20 @@ jobs:
   validar-y-publicar:
     name: Validar y preparar entrega
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: 'AlmaFloral-CI-Only-2026!'
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'AlmaFloral-CI-Only-2026!' -C -Q 'SELECT 1' -b"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
 
     steps:
       - name: Descargar codigo del repositorio
@@ -36,10 +49,39 @@ jobs:
         run: dotnet build tests/AlmaFloral.Web.Tests/AlmaFloral.Web.Tests.csproj --configuration Release --no-restore
 
       - name: Ejecutar pruebas automatizadas
-        run: dotnet test tests/AlmaFloral.Web.Tests/AlmaFloral.Web.Tests.csproj --configuration Release --no-build --no-restore --logger "console;verbosity=normal"
+        run: dotnet test tests/AlmaFloral.Web.Tests/AlmaFloral.Web.Tests.csproj --configuration Release --no-build --no-restore --logger "trx;LogFileName=pruebas.trx" --results-directory artifacts/resultados
+
+      - name: Verificar modelo y preparar actualizacion SQL
+        env:
+          ASPNETCORE_ENVIRONMENT: Production
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project src/AlmaFloral.Web/AlmaFloral.Web.csproj --configuration Release --no-build
+          mkdir -p artifacts/migraciones
+          dotnet ef migrations script 20261121014654_AgregarAdministracionYPostventa 20261130133230_EntregaFinalCarritoHistorialFotografias --idempotent --project src/AlmaFloral.Web/AlmaFloral.Web.csproj --configuration Release --no-build --output artifacts/migraciones/actualizar-entrega-final.sql
+
+      - name: Comprobar script migracion concurrencia y recuperacion en SQL Server
+        env:
+          # Credencial exclusiva del contenedor temporal de esta ejecucion.
+          ALMAFLORAL_SQLSERVER_PRUEBAS: 'Server=localhost,1433;User Id=sa;Password=AlmaFloral-CI-Only-2026!;Encrypt=True;TrustServerCertificate=True;'
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run --project tests/AlmaFloral.Simulaciones.SqlServer/AlmaFloral.Simulaciones.SqlServer.csproj --configuration Release -- --script artifacts/migraciones/actualizar-entrega-final.sql | tee artifacts/resultados/sqlserver.log
 
       - name: Preparar aplicacion para entrega
-        run: dotnet publish src/AlmaFloral.Web/AlmaFloral.Web.csproj --configuration Release --no-build --output artifacts/publicacion
+        run: dotnet publish src/AlmaFloral.Web/AlmaFloral.Web.csproj --configuration Release --no-build -p:UseAppHost=false --output artifacts/publicacion
+
+      - name: Guardar resultados y migracion fuera del paquete web
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: alma-floral-validacion-${{ github.run_number }}
+          path: |
+            artifacts/resultados/
+            artifacts/migraciones/
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Guardar paquete descargable
         uses: actions/upload-artifact@v7

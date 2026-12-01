@@ -9,6 +9,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSession(o => {
+ o.IdleTimeout=TimeSpan.FromHours(2);o.Cookie.Name="AlmaFloral.Carrito";o.Cookie.HttpOnly=true;
+ o.Cookie.IsEssential=true;o.Cookie.SameSite=SameSiteMode.Lax;
+ o.Cookie.SecurePolicy=builder.Environment.IsDevelopment()?CookieSecurePolicy.SameAsRequest:CookieSecurePolicy.Always;
+});
+builder.Services.AddScoped<CarritoService>();
+builder.Services.AddScoped<FotoProductoService>();
+builder.Services.AddScoped<ConsultasAdministracion>();
 
 builder.Services.AddDbContext<AlmaFloralDbContext>(options =>
     options.UseSqlServer(
@@ -58,6 +68,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();

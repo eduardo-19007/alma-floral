@@ -6,8 +6,10 @@ using Microsoft.EntityFrameworkCore;
 namespace AlmaFloral.Web.Services;
 public class GestionService(AlmaFloralDbContext db)
 {
- public async Task CambiarEstadoAsync(int id, string destino, CancellationToken ct=default)
+ public async Task CambiarEstadoAsync(int id, string destino, CancellationToken ct=default, int? usuarioId=null, string? observacion=null)
  {
+  if(observacion?.Length>500)throw new ValidationException("La observación admite hasta 500 caracteres.");
+  if(usuarioId.HasValue && !await db.Usuarios.AnyAsync(u=>u.UsuarioId==usuarioId&&u.Activo&&u.Rol=="Administrador",ct))throw new ValidationException("El responsable no tiene acceso administrativo activo.");
   await using var tx=await db.Database.BeginTransactionAsync(ct);
   var pedido=await db.Pedidos.AsNoTracking().Include(p=>p.Detalles).SingleOrDefaultAsync(p=>p.PedidoId==id,ct)
    ?? throw new ValidationException("No se encontró el pedido.");
@@ -27,13 +29,16 @@ public class GestionService(AlmaFloralDbContext db)
    else actualizados=await q.ExecuteUpdateAsync(s=>s.SetProperty(p=>p.StockReservado,p=>p.StockReservado-d.Cantidad),ct);
    if(actualizados!=1) throw new ValidationException("No se pudo actualizar la reserva. No se guardó el cambio de estado.");
   }
+  db.EventosPedido.Add(new EventoPedido { PedidoId=id, EstadoAnterior=pedido.Estado, Estado=destino,
+   UsuarioId=usuarioId, Observacion=string.IsNullOrWhiteSpace(observacion)?null:observacion.Trim() });
+  await db.SaveChangesAsync(ct);
   await tx.CommitAsync(ct);
  }
  public async Task GuardarProductoAsync(ProductoEditarViewModel f, CancellationToken ct=default)
  {
   Validator.ValidateObject(f,new ValidationContext(f),true);
   f.Nombre=f.Nombre.Trim();f.Descripcion=f.Descripcion.Trim();
-  if(f.Id==0){db.Productos.Add(new Producto{Nombre=f.Nombre,Descripcion=f.Descripcion,Precio=f.Precio,StockFisico=f.StockFisico,Activo=f.Activo});await db.SaveChangesAsync(ct);return;}
+  if(f.Id==0){var producto=new Producto{Nombre=f.Nombre,Descripcion=f.Descripcion,Precio=f.Precio,StockFisico=f.StockFisico,Activo=f.Activo};db.Productos.Add(producto);await db.SaveChangesAsync(ct);f.Id=producto.Id;return;}
   // One conditional update prevents an edit from invalidating a concurrent reservation.
   var n=await db.Productos.Where(p=>p.Id==f.Id && p.StockReservado<=f.StockFisico).ExecuteUpdateAsync(s=>s
    .SetProperty(p=>p.Nombre,f.Nombre).SetProperty(p=>p.Descripcion,f.Descripcion)

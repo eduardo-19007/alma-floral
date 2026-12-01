@@ -32,5 +32,7 @@ public class Producto
     [NotMapped]
     public int Stock => StockFisico - StockReservado;
 
+    public Guid? FotoVersion { get; set; }
+
     public bool Activo { get; set; } = true;
 }

@@ -116,6 +116,7 @@ public class PedidosController : Controller
 
         var pedido = await _contexto.Pedidos
             .AsNoTracking()
+            .Include(p => p.Historial)
             .Include(p => p.Detalles)
             .ThenInclude(detalle => detalle.Producto)
             .SingleOrDefaultAsync(
@@ -143,6 +144,8 @@ public class PedidosController : Controller
         var codigo = formulario.Codigo.ToUpperInvariant();
         var telefono = formulario.Telefono.TrimStart('+');
         formulario.Resultado = await _contexto.Pedidos.AsNoTracking()
+            .Include(p => p.Historial)
+            .Include(p => p.Historial)
             .Include(p => p.Detalles).ThenInclude(d => d.Producto)
             .SingleOrDefaultAsync(p => p.Codigo == codigo && p.Cliente.Telefono == telefono,
                 cancellationToken);
