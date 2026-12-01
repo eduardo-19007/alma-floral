@@ -16,6 +16,8 @@ Los archivos `pruebas.trx` y `sqlserver.log` se encuentran en `artifacts/entrega
 
 ## Alcance pendiente
 
-La actualización del alojamiento y la nueva ejecución de GitHub Actions aún no acreditan un resultado remoto. Los respaldos locales comprobados no sustituyen la verificación de recuperación de MonsterASP. No se ejecutaron pruebas de carga, una auditoría completa de seguridad ni validación con usuarios finales.
+GitHub Actions #20 terminó correctamente y generó los artefactos alma-floral-validacion-20 y alma-floral-publicacion-20. La actualización del alojamiento aún está pendiente. Los respaldos locales comprobados no sustituyen la verificación de recuperación de MonsterASP. No se ejecutaron pruebas de carga, una auditoría completa de seguridad ni validación con usuarios finales.
 
 La versión pública anterior conserva su recorrido de demostración. No se modificaron sus pedidos ni se aplicó la migración a db81560 durante esta validación.
+
+Ejecución remota comprobada: https://github.com/eduardo-19007/alma-floral/actions/runs/46556594417

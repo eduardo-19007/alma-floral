@@ -71,3 +71,5 @@ automáticamente el sitio de producción.
 Validación local de la entrega final: 61 pruebas automatizadas y seis simulaciones
 con SQL Server aprobadas, incluida recuperación de respaldo. El resultado y su
 alcance se detallan en [VALIDACION.md](documentacion/entrega-final/VALIDACION.md).
+
+La [ejecución #20 de GitHub Actions](https://github.com/eduardo-19007/alma-floral/actions/runs/46556594417) aprobó la validación y generó los paquetes de esta entrega.
